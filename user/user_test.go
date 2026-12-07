@@ -238,3 +238,9 @@ func TestDeleteUsersSavedSearchRequest_Validate(t *testing.T) {
 	assert.Equal(t, err, nil)
 	assert.Equal(t, reqParam["identifierType"], "name")
 }
+
+// A trailing slash is refused by proxies that forbid empty path segments, and Opsgenie
+// documents the list endpoint without one.
+func TestListUserRequest_ResourcePath(t *testing.T) {
+	assert.Equal(t, "/v2/users", (&ListRequest{}).ResourcePath())
+}

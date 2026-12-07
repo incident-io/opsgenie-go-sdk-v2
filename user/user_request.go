@@ -180,7 +180,7 @@ func (r *ListRequest) Validate() error {
 
 func (r *ListRequest) ResourcePath() string {
 
-	return "/v2/users/"
+	return "/v2/users"
 }
 
 func (r *ListRequest) Method() string {
